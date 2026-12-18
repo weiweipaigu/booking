@@ -655,6 +655,7 @@
 
           <div id="eventContent" hidden>
             <h3 id="eventTitle" class="event-title"></h3>
+            <p id="eventCategory" hidden style="font-size:.9rem;font-weight:700;color:#345744;margin:0 0 10px"></p>
 
             <div class="event-grid">
               <div class="event-item">
@@ -987,6 +988,14 @@
       }
 
       currentEvent = data[0];
+      // The public RPC may omit event_type; query the same public events source as Calendar.
+      const categoryNode=document.getElementById("eventCategory");
+      const categoryLabels={family_day:"日間親子活動",night:"夜間觀察活動",adult:"大人活動｜不限年齡，適合具備自主活動能力的朋友",special:"社群特別活動"};
+      function showCategory(type){categoryNode.textContent=categoryLabels[type]||"";categoryNode.hidden=!categoryLabels[type]}
+      showCategory(currentEvent.event_type);
+      if(!categoryLabels[currentEvent.event_type]){
+        client.from("events").select("event_type").eq("id",eventId).maybeSingle().then(({data,error})=>{if(!error&&data)showCategory(data.event_type)}).catch(()=>{});
+      }
 
       document.getElementById("eventLoading").style.display = "none";
       document.getElementById("eventContent").hidden = false;
