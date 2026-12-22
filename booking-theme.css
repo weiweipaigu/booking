@@ -114,6 +114,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media (min-width:701px) {
   .form-section:first-child { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .form-section:first-child h2 { grid-column: 1/-1; }
+  .form-section:first-child > .field { align-content: start; }
 }
 @media (max-width:700px) {
   html { scroll-padding-top: 122px; }
