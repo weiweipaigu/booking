@@ -1,0 +1,141 @@
+/* Booking UI 2.0 follows the approved Calendar day/night palette.
+   Visual styles only: the event data, form, and registration script are untouched. */
+:root {
+  --accent: #345744;
+  --accent-soft: #e4ede4;
+  --text: #203b30;
+  --muted: #53685c;
+  --bg: #f7f5ef;
+  --page-top: #e9eee4;
+  --page-muted: #53685c;
+  --page-link: #345744;
+  --hero-bg: #203b30;
+  --hero-fade: #385343;
+  --hero-copy: #fffdf5;
+  --hero-muted: #e0e8dc;
+  --forest-distant: #8d9e79;
+  --forest-middle: #647f62;
+  --forest-near: #2e5945;
+  --forest-leaf: #9cb587;
+  --forest-line: #d4d7b1;
+  --forest-light: #ead39a;
+  --focus: #986b27;
+  --radius: 16px;
+}
+:root[data-forest-theme="night"] {
+  --bg: #182d34;
+  --page-top: #25434b;
+  --page-muted: #d7e2da;
+  --page-link: #e6d5a9;
+  --hero-bg: #142c39;
+  --hero-fade: #28505a;
+  --hero-copy: #fffdf5;
+  --hero-muted: #e2e8e4;
+  --forest-distant: #58767b;
+  --forest-middle: #365c60;
+  --forest-near: #203b43;
+  --forest-leaf: #6c9291;
+  --forest-line: #a9c2ba;
+  --forest-light: #f2e0ac;
+}
+html { scroll-padding-top: 100px; }
+body {
+  font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Segoe UI", sans-serif;
+  background: linear-gradient(172deg, var(--page-top) 0, var(--bg) 520px) no-repeat var(--bg);
+}
+.nav { background: #f7f5ef; }
+.nav .wrap { width: min(92%,1120px); }
+.hero { padding: 34px 0 18px; }
+.hero-box {
+  background: linear-gradient(115deg,var(--hero-bg) 20%,var(--hero-fade) 100%);
+  color: var(--hero-copy);
+  border: 0;
+  border-radius: 20px;
+  padding: 26px 30px 22px;
+}
+.hero-intro {
+  position: relative;
+  isolation: isolate;
+  min-height: 112px;
+  display: flex;
+  align-items: center;
+}
+.hero-copy { position: relative; z-index: 1; max-width: 69%; }
+.hero h1 { font-size: clamp(1.95rem,4vw,2.65rem); letter-spacing: -.025em; margin-bottom: 8px; }
+.hero .lead { color: var(--hero-muted); margin: 0; }
+.hero-forest {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  width: min(31%,250px);
+  height: 124px;
+  pointer-events: none;
+  overflow: hidden;
+  user-select: none;
+}
+.hero-forest .night-detail { display: none; }
+:root[data-forest-theme="night"] .hero-forest .day-detail { display: none; }
+:root[data-forest-theme="night"] .hero-forest .night-detail { display: inline; }
+.hero-actions { margin-top: 12px; }
+.hero-link.secondary {
+  color: #203b30;
+  background: #f5edda;
+  border-color: #f5edda;
+}
+.hero-link,.btn { border-radius: 10px; min-height: 44px; }
+.step-row { margin-top: 14px; gap: 7px; }
+.step-chip {
+  border-color: #81978a;
+  color: var(--hero-muted);
+  background: rgba(255,255,255,.07);
+  border-radius: 8px;
+}
+.step-chip strong { color: var(--forest-light); }
+.section { padding: 8px 0 18px; }
+.card,.success-card { border-radius: 16px; box-shadow: none; }
+.section-heading { border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.section-heading h2,.form-section h2 { font-size: 1.3rem; letter-spacing: -.015em; }
+.event-item,.participant-card,.reference-box,.success-detail,.consent-row,.booking-mode-note { border-radius: 10px; }
+.event-title { font-size: clamp(1.3rem,3vw,1.6rem); }
+.event-grid { gap: 10px; }
+.event-item { background: #f6f7f2; }
+input,select,textarea { border: 1px solid #c7d1c8; border-radius: 10px; min-height: 44px; }
+input[type="checkbox"] { min-height: auto; width: 18px; height: 18px; }
+.form-section + .form-section { padding-top: 22px; }
+#bookingModeNote:empty,#eventError:empty { display: none; }
+.success-card.waitlist .success-detail { background: var(--warning-soft); color: var(--warning); }
+footer { color: var(--page-muted); }
+.footer-links a:hover { color: var(--page-link); }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+:root[data-forest-theme="night"] footer a:focus-visible { outline-color: #ead39a; }
+@media (min-width:701px) {
+  .form-section:first-child { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .form-section:first-child h2 { grid-column: 1/-1; }
+  .form-section:first-child > .field { align-content: start; }
+}
+@media (max-width:700px) {
+  html { scroll-padding-top: 122px; }
+  .hero { padding: 22px 0 12px; }
+  .hero-box { padding: 22px 16px 18px; }
+  .hero-intro { display: block; min-height: 100px; padding-bottom: 44px; }
+  .hero-copy { max-width: 100%; }
+  .hero h1 { font-size: clamp(1.65rem,7vw,2.15rem); }
+  .hero-forest { width: min(59%,190px); height: 72px; right: -8px; top: auto; bottom: -10px; opacity: .92; }
+  .hero-actions { margin-top: 9px; }
+  .step-row { gap: 6px; }
+  .step-chip { overflow-wrap: anywhere; font-size: .82rem; }
+  .section { padding: 7px 0 14px; }
+  .card,.success-card { padding: 18px; }
+  .event-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .event-item { padding: 12px; }
+  .event-item:nth-child(n+3) { grid-column: 1/-1; }
+  .form-section:first-child,.participant-grid { grid-template-columns: 1fr; }
+  #submitButton { width: 100%; min-height: 48px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  *,*::before,*::after { transition: none !important; }
+}
