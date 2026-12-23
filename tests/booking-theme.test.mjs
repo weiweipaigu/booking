@@ -24,3 +24,12 @@ test('illustration is decorative and metadata remains canonical',()=>{
  assert.match(h,/id="bookingModeNote"/);
  assert.match(h,/<meta name="robots" content="noindex, follow"\s*\/>/);
 });
+
+test('booking and lookup explain waitlist contact consistently',()=>{
+ const h=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const lookup=readFileSync(new URL('../lookup/index.html',import.meta.url),'utf8');
+ assert.match(h,/即使活動額滿，仍可填單登記候補/);
+ assert.match(h,/整組將列為備取/);
+ assert.match(h,/E-mail 詢問遞補意願/);
+ assert.match(lookup,/備取期間請先不要匯款；若有合適名額釋出，瑋瑋老師會優先以 E-mail 詢問遞補意願/);
+});

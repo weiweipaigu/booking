@@ -549,7 +549,7 @@
       }else if(data.status === "waitlisted"){
         statusNote.innerHTML =
           `目前為第 <strong>${data.waitlist_position || "—"}</strong> 組備取。` +
-          `備取期間請先不要匯款；若有名額釋出，會由瑋瑋老師人工判斷是否轉為正取。` +
+          `備取期間請先不要匯款；若有合適名額釋出，瑋瑋老師會優先以 E-mail 詢問遞補意願。` +
           `<br><a href="mailto:wesker.hung@outlook.com">與瑋瑋老師聯繫</a>`;
       }else if(data.status === "confirmed"){
         statusNote.textContent = "這筆報名目前已完成確認。";
