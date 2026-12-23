@@ -61,12 +61,12 @@ try{
    if(label==='desktop'){
     // Exercise the view for a household that exceeds the remaining seats.
     await visit(102);await ev("const q=document.querySelector('#quantity');q.value='2';q.dispatchEvent(new Event('change'));");
-    assert.ok(await ev("document.querySelectorAll('.participant-name').length===2&&document.querySelector('#submitButton').textContent==='送出備取'&&document.querySelector('#bookingModeNote').textContent.includes('不要匯款')"));
+    assert.ok(await ev("document.querySelectorAll('.participant-name').length===2&&document.querySelector('#submitButton').textContent==='送出備取'&&document.querySelector('#bookingModeNote').textContent.includes('不要匯款')&&document.querySelector('#bookingModeNote').textContent.includes('E-mail 詢問遞補意願')"));
     await ev("document.getElementById('contactName').value='QA ONLY';document.getElementById('phone').value='0000000000';document.getElementById('email').value='qa@example.invalid';document.querySelectorAll('.participant-name').forEach((e,i)=>e.value='QA '+i);document.getElementById('consent').checked=true;document.getElementById('bookingForm').requestSubmit();");
     for(let i=0;i<20&&!await ev("document.querySelector('#successCard').classList.contains('show')");i++)await sleep(100);
-    assert.ok(await ev("document.querySelector('#successCard').classList.contains('waitlist')&&document.querySelector('#successMessage').textContent.includes('不要匯款')&&window.qaCalls.filter(c=>c.name==='submit_registration_v3').length===1&&window.qaCalls.find(c=>c.name==='submit_registration_v3').args.p_participants.length===2"));
+    assert.ok(await ev("document.querySelector('#successCard').classList.contains('waitlist')&&document.querySelector('#successMessage').textContent.includes('不要匯款')&&document.querySelector('#successDetail').textContent.includes('E-mail 詢問遞補意願')&&window.qaCalls.filter(c=>c.name==='submit_registration_v3').length===1&&window.qaCalls.find(c=>c.name==='submit_registration_v3').args.p_participants.length===2"));
     assert.equal(await ev("getComputedStyle(document.querySelector('#successDetail')).backgroundColor"),'rgb(255, 245, 217)');
-    await visit(103);assert.ok(await ev("document.querySelector('#remainingBadge').textContent.includes('可登記備取')&&document.querySelector('#submitButton').textContent==='送出備取'&&!document.querySelector('#submitButton').disabled"));
+    await visit(103);assert.ok(await ev("document.querySelector('#remainingBadge').textContent.includes('可登記備取')&&document.querySelector('#bookingModeNote').textContent.includes('E-mail 詢問遞補意願')&&document.querySelector('#submitButton').textContent==='送出備取'&&!document.querySelector('#submitButton').disabled"));
     await visit(104);assert.ok(await ev("document.querySelector('#submitButton').disabled&&window.qaCalls.every(c=>c.name!=='submit_registration_v3')"));
    }
    console.log(mode,label,'OK');

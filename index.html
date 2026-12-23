@@ -763,7 +763,7 @@
                 <select id="quantity" required>
                   <option value="1">1 人</option>
                 </select>
-                <div class="hint">依目前剩餘名額自動限制可選人數；單筆最多 20 人。</div>
+                <div class="hint">單筆最多 20 人。即使活動額滿，仍可填單登記候補（備取）。若本次人數超過剩餘名額，整組將列為備取；若有合適名額釋出，瑋瑋老師會優先以 E-mail 詢問遞補意願。</div>
               </div>
 
               <div id="participants" class="participants"></div>
@@ -958,8 +958,8 @@
         bookingModeNote.className = "booking-mode-note waitlist";
         bookingModeNote.innerHTML =
           `目前僅剩 <strong>${remaining}</strong> 個正式名額，本次報名為 <strong>${quantity}</strong> 人。` +
-          `這單會轉為<strong>備取</strong>，不占正式名額，請先不要匯款，並` +
-          `<a href="mailto:wesker.hung@outlook.com">與瑋瑋老師聯繫</a>。`;
+          `本次報名將整組列為<strong>備取</strong>，不占正式名額，請先不要匯款。` +
+          `若有合適名額釋出，瑋瑋老師會優先以 E-mail 詢問遞補意願。`;
         submitButton.textContent = "送出備取";
       }
 
@@ -1138,7 +1138,7 @@
           "系統已收到你的備取資料。備取不占正式名額，請先不要匯款。";
         successDetail.innerHTML =
           `目前備取順位：第 ${result.waitlist_position || "—"} 組<br>` +
-          `若後續有合適名額，會由瑋瑋老師人工判斷是否轉為正取。` +
+          `若有合適名額釋出，瑋瑋老師會優先以 E-mail 詢問遞補意願。` +
           `<br><a href="mailto:wesker.hung@outlook.com" style="color:inherit;text-decoration:underline;font-weight:800;">與瑋瑋老師聯繫</a>`;
       } else {
         successTitle.textContent = "報名資料已送出・待付款";
